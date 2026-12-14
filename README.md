@@ -1,167 +1,94 @@
 # Student Performance Analysis
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MapulaMokoma/student-performance-analysis/blob/main/StudentsPerformanceAnalysis.ipynb)
+
 ## Project Overview
 
-This project explores Student Examination Performance using Python and Exploratory Data Analysis (EDA).
+This project explores Student Examination Performance using Python and Exploratory Data Analysis (EDA). The analysis investigates patterns across mathematics, reading, and writing scores and examines how academic outcomes vary by test preparation, gender, parental education level, race/ethnicity, and lunch type.
 
-The analysis investigates patterns in mathematics, reading, and writing scores and examines how student performance varies across factors such as test preparation, gender, parental level of education, race/ethnicity, and lunch type.
-
-The project demonstrates a complete beginner data-analysis workflow, including data inspection, feature engineering, exploratory analysis, visualization, correlation analysis, and interpretation of results.
-
----
+It demonstrates an end-to-end data analysis workflow—from data inspection and feature engineering to segmented group comparisons, visualization, correlation analysis, and observational interpretation.
 
 ## Objectives
 
-The objectives of this project are to:
+- Inspect dataset structure, data types, and missing values.
+- Engineer composite performance metrics (`total_score` and `average_score`).
+- Compare average exam performance across demographic, socioeconomic, and preparation subgroups.
+- Visualize score distributions, group differences, and subject relationships.
+- Quantify correlations across mathematics, reading, and writing scores.
 
-- Understand the structure of the dataset.
-- Check for missing values and review data types.
-- Calculate total and average student scores.
-- Compare academic performance across different student groups.
-- Create visualizations to identify key trends.
-- Analyse correlations between mathematics, reading, and writing scores.
-- Summarize key findings from the analysis.
+## Tools & Technologies
 
----
-
-## Tools and Technologies
-
-- Python
-- Pandas
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
-- Git & GitHub
-
----
+- **Language:** Python
+- **Data Manipulation:** Pandas
+- **Data Visualization:** Matplotlib, Seaborn
+- **Environment & Version Control:** Google Colab / Jupyter Notebook, Git, GitHub
 
 ## Dataset
 
-The dataset contains **1,000 student records** and includes the following original variables:
+The dataset (`StudentsPerformance.csv`) contains **1,000 student records** with the following variables:
 
-- Gender.
-- Race/Ethnicity.
-- Parental Level of Education.
-- Lunch Type.
-- Test Preparation Course.
-- Mathematics Score..
-- Reading Score
-- Writing Score.
+- **Demographic & Background:** `gender`, `race/ethnicity`, `parental level of education`
+- **Socioeconomic & Preparation:** `lunch`, `test preparation course`
+- **Exam Scores:** `math score`, `reading score`, `writing score`
 
-Two additional features were created during the analysis:
+**Engineered Features:**
+- `total_score` — sum of mathematics, reading, and writing scores
+- `average_score` — mean score across all three subjects
 
-- `total_score` — sum of mathematics, reading, and writing scores.
-- `average_score` — overall average across the three subjects.
+## Analytical Workflow
 
----
-
-## Analysis Performed
-
-The project includes:
-
-1. Data loading and inspection.
-2. Missing-value analysis.
-3. Data-type inspection.
-4. Descriptive statistics.
-5. Feature engineering.
-6. Exploratory Data Analysis (EDA).
-7. Group comparisons.
-8. Data visualization.
-9. Correlation analysis.
-10. Reading vs. writing scatter-plot analysis.
-
----
+1. Data loading, structure inspection, and descriptive statistics
+2. Missing-value and data-type verification
+3. Feature engineering (`total_score` and `average_score`)
+4. Segmented group comparisons using `groupby()` aggregations
+5. Visual exploration using bar charts, scatter plots, and a correlation heatmap
+6. Synthesis of key patterns and observational limitations
 
 ## Key Findings
 
 ### Test Preparation
-
-Students who completed the test preparation course achieved an average score of approximately **72.7**, compared with approximately **65.0** among students who did not complete the course.
+Students who completed the test preparation course achieved an average score of **72.7**, compared with **65.0** among students who did not (**+7.6 points**).
 
 ### Gender
-
-Female students recorded an overall average score of approximately **69.6**, compared with approximately **65.8** for male students.
+Female students recorded an overall average score of **69.6**, compared with **65.8** for male students (**+3.7 points**).
 
 ### Parental Education
-
-Student performance varied across parental education categories. The master's degree category recorded one of the highest average scores at approximately **73.6**, while the high-school category averaged approximately **63.1**.
+Average performance increased alongside parental education levels, with students whose parents held a master's degree averaging **73.6** compared with **63.1** for students whose parents completed high school (**+10.5 points**).
 
 ### Race/Ethnicity
-
-Average performance varied across the dataset's race/ethnicity groups. Group E recorded the highest average at approximately **72.8**, while Group A recorded approximately **63.0**.
-
-These results are descriptive and should not be interpreted as evidence that race/ethnicity causes differences in academic performance.
+Average scores varied across groups, with Group E recording the highest average at **72.8** and Group A recording the lowest at **63.0**. These differences are descriptive and should not be interpreted as evidence that race/ethnicity causes differences in academic performance.
 
 ### Lunch Type
+Students receiving a standard lunch recorded an average score of **70.8**, compared with **62.2** among students receiving free or reduced lunch (**+8.6 points**).
 
-Students receiving a standard lunch recorded an average score of approximately **70.8**, compared with approximately **62.2** among students receiving free/reduced lunch.
+### Correlation Analysis
 
----
+| Subject Pair | Correlation (*r*) |
+| :--- | :---: |
+| **Reading & Writing** | **0.95** |
+| **Mathematics & Reading** | **0.82** |
+| **Mathematics & Writing** | **0.80** |
 
-## Correlation Analysis
+The strongest relationship was observed between **reading and writing scores** (*r* = 0.95), indicating that strong performance in one literacy area closely aligns with the other.
 
-Mathematics, reading, and writing scores showed positive correlations.
+## Key Takeaways & Limitations
 
-| Subjects | Correlation |
-|---|---:|
-| Mathematics & Reading | 0.82 |
-| Mathematics & Writing | 0.80 |
-| Reading & Writing | 0.95 |
+- Academic performance in this dataset is strongly associated with test preparation, socioeconomic indicators (such as lunch type), and parental education level.
+- Because the dataset is **observational**, these findings reflect statistical associations rather than direct cause-and-effect relationships.
 
-The strongest relationship was observed between **reading and writing scores**, with a correlation of approximately **0.95**.
+## How to Run the Project
 
----
+1. **Run directly in your browser:** Click the **Open In Colab** badge at the top of this page.
+2. **Run locally:**
 
-## Key Insight
-
-The analysis suggests that academic performance is associated with several factors in this dataset, including test preparation, lunch type, and parental education.
-
-Reading and writing performance also show a particularly strong positive relationship.
-
-These findings demonstrate **associations rather than direct cause-and-effect relationships**.
-
----
-
-## Skills Demonstrated
-
-This project demonstrates practical experience with:
-
-- Data manipulation using Pandas.
-- Data inspection and cleaning.
-- Feature engineering.
-- Descriptive statistics.
-- `groupby()` operations.
-- Exploratory Data Analysis.
-- Matplotlib visualizations.
-- Seaborn heatmaps.
-- Correlation analysis.
-- Data interpretation.
-- Communicating analytical findings.
-
----
-
-## Running the Project
-
-To run the analysis:
-
-1. Download or clone this repository.
-2. Ensure Python and Jupyter Notebook/JupyterLab are installed.
-3. Install the required libraries:
-
-   `pip install pandas matplotlib seaborn`
-
-4. Open `StudentsPerformanceAnalysis.ipynb`.
-5. Run all notebook cells from top to bottom.
-
----
-
-##  Important Note
-
-The analysis is exploratory and observational. Differences between groups represent patterns within this dataset and should not be interpreted as proof of causal relationships.
-
----
+```bash
+git clone https://github.com/MapulaMokoma/student-performance-analysis.git
+cd student-performance-analysis
+pip install pandas matplotlib seaborn jupyter
+jupyter notebook StudentsPerformanceAnalysis.ipynb
+```
 
 ## Author
-**Mapula Mokoma**
 
-Data Science Portfolio Project
+**Mapula Mokoma** - Data Science Portfolio Project
+
